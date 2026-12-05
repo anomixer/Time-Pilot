@@ -15,6 +15,7 @@ emulator.
 | Machine | Power Macintosh 7300, PowerPC 604 |
 | RAM | 64 MB |
 | Screen | 640×480 |
+| Recommended host | Apple Silicon Mac, Safari or Chrome |
 | Game media | `TimePilot-BeOS.iso`, mounted as a read-only CD-ROM |
 
 The iframe is 640×480; the page scales it to fit the window while keeping the
@@ -91,11 +92,13 @@ runtime and disk chunks. Later reloads may reuse the browser cache.
 ## Speed and audio
 
 BeOS is a complete PowerPC operating system running under DingusPPC, not a
-native port. The first boot takes roughly two minutes, and gameplay is slower
-than the native WASM player and the console platforms. Infinite Mac's
+native port, so host CPU performance matters. **Use Safari or Chrome on an
+Apple Silicon Mac for the best experience.** The first boot takes roughly two
+minutes there, and gameplay is still slower than the native WASM player and the
+console platforms. Intel/AMD (x86) browsers and low-power machines can run much
+more slowly, with choppy gameplay and stuttering audio. Infinite Mac's
 `BEOS_R5` disk opts into real-time emulation (`--realtime`), and the embed does
-not expose a faster CPU setting, so a slow device or a backgrounded tab will
-feel especially sluggish.
+not expose a faster CPU setting, so a backgrounded tab will also feel sluggish.
 
 Audio comes from the emulated BeOS audio device, which the game's
 `BSoundPlayer` code initializes at startup. The title screen is silent, so the

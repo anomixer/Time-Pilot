@@ -53,21 +53,25 @@
   .beos-top .beos-back { flex: none; }
 
   .beos-play {
+    display: flex;
+    flex-direction: column;
     width: 100%;
     max-width: none;
+    height: calc(100vh - 64px);
     margin: 0;
     padding: 0;
   }
+  @supports (height: 100dvh) {
+    .beos-play { height: calc(100dvh - 64px); }
+  }
   .beos-screen {
     position: relative;
+    flex: 1 1 auto;
     width: 100%;
-    height: calc(100vh - 64px);
+    height: auto;
     min-height: 0;
     background: #000;
     overflow: hidden;
-  }
-  @supports (height: 100dvh) {
-    .beos-screen { height: calc(100dvh - 64px); }
   }
   /* BeOS 5 runs at 640x480 on the emulated Power Macintosh.  Keep that as the
      base size and scale it as one piece so the whole desktop fits. */
@@ -96,6 +100,20 @@
   }
   .beos-hint strong { color: var(--ink); }
 
+  .beos-tip {
+    flex: none;
+    width: 100%;
+    margin: 0;
+    padding: 9px 20px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 202, 87, .08);
+    color: var(--dim);
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .beos-tip strong { color: var(--ink); }
+
   .beos-about {
     max-width: 1180px;
     margin: 0 auto;
@@ -113,14 +131,15 @@
   }
   @media (max-width: 650px) {
     .beos-top { height: 56px; }
-    .beos-screen { height: calc(100vh - 56px); }
+    .beos-play { height: calc(100vh - 56px); }
     @supports (height: 100dvh) {
-      .beos-screen { height: calc(100dvh - 56px); }
+      .beos-play { height: calc(100dvh - 56px); }
     }
     .beos-machine { display: none; }
-    .beos-hint, .beos-about { padding-left: 16px; padding-right: 16px; }
+    .beos-tip, .beos-hint, .beos-about { padding-left: 16px; padding-right: 16px; }
     .beos-top-inner { padding: 0 16px; gap: 10px; }
-    .beos-top .btn { font-size: 11px; padding: 8px 10px; }
+    .beos-id { flex: 1 1 auto; }
+    .beos-top .btn { width: auto; font-size: 11px; padding: 8px 10px; }
   }
 </style>
 </head>
@@ -139,6 +158,13 @@
 </header>
 
 <main class="beos-play">
+  <aside class="beos-tip">
+    <strong>Best on Apple Silicon.</strong> This is a full PowerPC BeOS system
+    emulated in WebAssembly, so the host CPU matters. Use Safari or Chrome on an
+    Apple Silicon Mac for the smoothest boot and gameplay. Intel/AMD (x86)
+    browsers and low-power machines usually run much slower, and the emulated
+    audio can stutter.
+  </aside>
   <div class="beos-screen">
     <div class="beos-zoom">
       <iframe
@@ -148,8 +174,9 @@
         allowfullscreen></iframe>
     </div>
   </div>
-  <p class="beos-hint"><strong>BeOS is already booting.</strong> A full BeOS
-    boot takes roughly two minutes. Wait for the BeOS desktop, then open the
+  <p class="beos-hint"><strong>BeOS is already booting.</strong> On Apple
+    Silicon a full BeOS boot takes roughly two minutes; older x86 machines can
+    take longer. Wait for the BeOS desktop, then open the
     <strong>TimePilot</strong> CD icon if it did not open by itself, and
     double-click <strong>TimePilot</strong>. Click the game screen once to give
     the emulator focus and let the browser start audio, then press
@@ -183,11 +210,13 @@
     to the menu. Type letters or a period for initials, or use the direction
     keys and fire. F11 toggles between the window and full screen.</p>
   <p class="beos-lead"><strong>Speed:</strong> this is a complete BeOS system
-    running on an emulated PowerPC 604, not a native port. The first boot takes
-    about two minutes, and the game runs more slowly than the native and console
-    ports. Infinite Mac runs the BeOS machine in real time and does not expose a
-    faster CPU setting for it, so a low-power laptop or a backgrounded tab will
-    feel especially slow.</p>
+    running on an emulated PowerPC 604, not a native port, so the host CPU does
+    most of the work. An Apple Silicon Mac running Safari or Chrome gives the
+    best result: the first boot takes about two minutes there, and gameplay is
+    still slower than the native and console ports. Intel/AMD (x86) browsers and
+    low-power laptops can be much slower, with choppy gameplay and stuttering
+    audio. Infinite Mac runs the BeOS machine in real time and does not expose a
+    faster CPU setting for it, so a backgrounded tab will feel especially slow.</p>
   <p class="beos-lead"><strong>Sound:</strong> the game initializes the emulated
     BeOS audio device at startup, but browsers block audio until there is a user
     gesture, so click the screen once after it appears. The title screen is
